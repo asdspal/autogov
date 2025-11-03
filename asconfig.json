@@ -1,0 +1,18 @@
+{
+  "targets": {
+    "release": {
+      "sourceMap": true,
+      "optimizeLevel": 3,
+      "shrinkLevel": 3,
+      "converge": true,
+      "noAssert": false,
+      "exportRuntime": true,
+      "bindings": false
+    }
+  },
+  "options": {
+    "exportStart": "_start",
+    "exportRuntime": true,
+    "bindings": "esm"
+  }
+}

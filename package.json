@@ -1,0 +1,42 @@
+{
+  "name": "autogov",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "npm run build:sc",
+    "build:sc": "asc contracts/test/HelloWorld.ts --outFile build/HelloWorld.wasm --optimize --exportRuntime --runtime stub",
+    "build:all": "tsc && npm run build:sc",
+    "build:contracts": "mkdir -p build && find contracts -name '*.ts' -not -path '*/node_modules/*' -not -name '*.d.ts' -not -path '*/test/*' -exec sh -c 'asc \"$1\" --outFile build/$(basename \"${1%.ts}\").wasm --optimize --exportRuntime --runtime stub' _ {} \\;",
+    "test": "npm run build && echo \"Run tests with Massa test framework\"",
+    "test:performance": "echo \"Run performance tests with k6\"",
+    "test:performance:frontend": "k6 run tests/performance/load-test.ts",
+    "test:performance:api": "k6 run tests/performance/api-test.ts",
+    "test:performance:transaction": "k6 run tests/performance/transaction-test.ts",
+    "test:performance:all": "npm run test:performance:frontend && npm run test:performance:api && npm run test:performance:transaction",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist/ && rm -rf build/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@massalabs/as-types": "^2.1.0",
+    "@massalabs/massa-web3": "^5.3.0"
+  },
+  "devDependencies": {
+    "@massalabs/massa-as-sdk": "^3.0.2",
+    "@massalabs/massa-sc-compiler": "^0.2.0",
+    "@massalabs/sc-project-initializer": "^2.3.2",
+    "@massalabs/sc-standards": "^1.3.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.9.2",
+    "assemblyscript": "^0.28.9",
+    "ts-jest": "^29.4.5",
+    "typescript": "^5.9.3"
+  }
+}
